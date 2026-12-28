@@ -1,0 +1,10 @@
+import React, { useState } from 'react';
+
+const Contact = () => {
+  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = e => { e.preventDefault(); localStorage.setItem('shopco_contact_messages', JSON.stringify([...(JSON.parse(localStorage.getItem('shopco_contact_messages') || '[]')), { ...form, createdAt: new Date().toISOString() }])); setSubmitted(true); setForm({ name: '', email: '', subject: '', message: '' }); };
+  return <section className="mx-auto max-w-5xl px-5 py-12"><h1 className="text-4xl font-extrabold">Contact us</h1><p className="mt-3 text-gray-500">Have a question? Send us a message using the form below.</p><form onSubmit={submit} className="mt-8 grid gap-5 rounded-2xl border border-gray-200 p-5 sm:grid-cols-2 sm:p-8"><label className="text-sm font-medium">Name<input required name="name" value={form.name} onChange={update} className="mt-2 w-full rounded-xl border p-3" /></label><label className="text-sm font-medium">Email<input required type="email" name="email" value={form.email} onChange={update} className="mt-2 w-full rounded-xl border p-3" /></label><label className="text-sm font-medium sm:col-span-2">Subject<input required name="subject" value={form.subject} onChange={update} className="mt-2 w-full rounded-xl border p-3" /></label><label className="text-sm font-medium sm:col-span-2">Message<textarea required rows="5" name="message" value={form.message} onChange={update} className="mt-2 w-full rounded-xl border p-3" /></label><button className="rounded-full bg-black px-8 py-3 font-semibold text-white sm:col-span-2 sm:justify-self-start">Send message</button>{submitted && <p role="status" className="text-sm font-medium text-green-700 sm:col-span-2">Your message has been saved in this browser demo.</p>}</form><p className="mt-4 text-xs text-gray-500">Demo only: messages are stored in your browser and are not sent to a support team.</p></section>;
+};
+export default Contact;
